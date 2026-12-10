@@ -1,0 +1,940 @@
+{
+  "target": "SalePrice",
+  "target_label": "Estimated sale price",
+  "currency": "USD",
+  "source_period": "2006\u20132010",
+  "model": "CatBoost regression (selected by training-fold CV; lowest validation MAE)",
+  "validation": {
+    "mae": 12680.63,
+    "rmse": 20177.15,
+    "r2": 0.94949
+  },
+  "feature_count": 68,
+  "features": [
+    {
+      "name": "MS SubClass",
+      "kind": "categorical",
+      "group": "Property basics",
+      "options": [
+        120,
+        150,
+        160,
+        180,
+        190,
+        20,
+        30,
+        40,
+        45,
+        50,
+        60,
+        70,
+        75,
+        80,
+        85,
+        90
+      ],
+      "default": 20,
+      "nullable": false
+    },
+    {
+      "name": "MS Zoning",
+      "kind": "categorical",
+      "group": "Property basics",
+      "options": [
+        "A (agr)",
+        "C (all)",
+        "FV",
+        "I (all)",
+        "RH",
+        "RL",
+        "RM"
+      ],
+      "default": "RL",
+      "nullable": false
+    },
+    {
+      "name": "Lot Frontage",
+      "kind": "numeric",
+      "group": "Lot and location",
+      "default": 68,
+      "min": 21.0,
+      "max": 313.0,
+      "integer": true,
+      "nullable": true
+    },
+    {
+      "name": "Lot Area",
+      "kind": "numeric",
+      "group": "Lot and location",
+      "default": 9436,
+      "min": 1300.0,
+      "max": 215245.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Street",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "Grvl",
+        "Pave"
+      ],
+      "default": "Pave",
+      "nullable": false
+    },
+    {
+      "name": "Alley",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "Grvl",
+        "Pave",
+        "NoAlley"
+      ],
+      "default": "NoAlley",
+      "nullable": false
+    },
+    {
+      "name": "Lot Shape",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "IR3",
+        "IR2",
+        "IR1",
+        "Reg",
+        "__UNKNOWN__"
+      ],
+      "default": "Reg",
+      "nullable": false
+    },
+    {
+      "name": "Land Contour",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "Bnk",
+        "HLS",
+        "Low",
+        "Lvl"
+      ],
+      "default": "Lvl",
+      "nullable": false
+    },
+    {
+      "name": "Utilities",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "AllPub",
+        "NoSeWa",
+        "NoSewr"
+      ],
+      "default": "AllPub",
+      "nullable": false
+    },
+    {
+      "name": "Lot Config",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "Corner",
+        "CulDSac",
+        "FR2",
+        "FR3",
+        "Inside"
+      ],
+      "default": "Inside",
+      "nullable": false
+    },
+    {
+      "name": "Land Slope",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "Sev",
+        "Mod",
+        "Gtl",
+        "__UNKNOWN__"
+      ],
+      "default": "Gtl",
+      "nullable": false
+    },
+    {
+      "name": "Neighborhood",
+      "kind": "categorical",
+      "group": "Property basics",
+      "options": [
+        "Blmngtn",
+        "Blueste",
+        "BrDale",
+        "BrkSide",
+        "ClearCr",
+        "CollgCr",
+        "Crawfor",
+        "Edwards",
+        "Gilbert",
+        "Greens",
+        "GrnHill",
+        "IDOTRR",
+        "Landmrk",
+        "MeadowV",
+        "Mitchel",
+        "NAmes",
+        "NPkVill",
+        "NWAmes",
+        "NoRidge",
+        "NridgHt",
+        "OldTown",
+        "SWISU",
+        "Sawyer",
+        "SawyerW",
+        "Somerst",
+        "StoneBr",
+        "Timber",
+        "Veenker"
+      ],
+      "default": "NAmes",
+      "nullable": false
+    },
+    {
+      "name": "Condition 1",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "Artery",
+        "Feedr",
+        "Norm",
+        "PosA",
+        "PosN",
+        "RRAe",
+        "RRAn",
+        "RRNe",
+        "RRNn"
+      ],
+      "default": "Norm",
+      "nullable": false
+    },
+    {
+      "name": "Condition 2",
+      "kind": "categorical",
+      "group": "Lot and location",
+      "options": [
+        "Artery",
+        "Feedr",
+        "Norm",
+        "PosA",
+        "PosN",
+        "RRAe",
+        "RRAn",
+        "RRNn"
+      ],
+      "default": "Norm",
+      "nullable": false
+    },
+    {
+      "name": "Bldg Type",
+      "kind": "categorical",
+      "group": "Property basics",
+      "options": [
+        "1Fam",
+        "2fmCon",
+        "Duplex",
+        "Twnhs",
+        "TwnhsE"
+      ],
+      "default": "1Fam",
+      "nullable": false
+    },
+    {
+      "name": "House Style",
+      "kind": "categorical",
+      "group": "Property basics",
+      "options": [
+        "1.5Fin",
+        "1.5Unf",
+        "1Story",
+        "2.5Fin",
+        "2.5Unf",
+        "2Story",
+        "SFoyer",
+        "SLvl"
+      ],
+      "default": "1Story",
+      "nullable": false
+    },
+    {
+      "name": "Overall Qual",
+      "kind": "numeric",
+      "group": "Property basics",
+      "default": 6,
+      "min": 1.0,
+      "max": 10.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Overall Cond",
+      "kind": "numeric",
+      "group": "Property basics",
+      "default": 5,
+      "min": 1.0,
+      "max": 9.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Year Built",
+      "kind": "numeric",
+      "group": "Property basics",
+      "default": 1973,
+      "min": 1872.0,
+      "max": 2010.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Year Remod/Add",
+      "kind": "numeric",
+      "group": "Property basics",
+      "default": 1993,
+      "min": 1950.0,
+      "max": 2010.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Roof Style",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "Flat",
+        "Gable",
+        "Gambrel",
+        "Hip",
+        "Mansard",
+        "Shed"
+      ],
+      "default": "Gable",
+      "nullable": false
+    },
+    {
+      "name": "Roof Matl",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "ClyTile",
+        "CompShg",
+        "Membran",
+        "Metal",
+        "Roll",
+        "Tar&Grv",
+        "WdShake",
+        "WdShngl"
+      ],
+      "default": "CompShg",
+      "nullable": false
+    },
+    {
+      "name": "Exterior 1st",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "AsbShng",
+        "AsphShn",
+        "BrkComm",
+        "BrkFace",
+        "CBlock",
+        "CemntBd",
+        "HdBoard",
+        "ImStucc",
+        "MetalSd",
+        "Plywood",
+        "PreCast",
+        "Stone",
+        "Stucco",
+        "VinylSd",
+        "Wd Sdng",
+        "WdShing"
+      ],
+      "default": "VinylSd",
+      "nullable": false
+    },
+    {
+      "name": "Exterior 2nd",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "AsbShng",
+        "AsphShn",
+        "Brk Cmn",
+        "BrkFace",
+        "CBlock",
+        "CmentBd",
+        "HdBoard",
+        "ImStucc",
+        "MetalSd",
+        "Other",
+        "Plywood",
+        "PreCast",
+        "Stone",
+        "Stucco",
+        "VinylSd",
+        "Wd Sdng",
+        "Wd Shng"
+      ],
+      "default": "VinylSd",
+      "nullable": false
+    },
+    {
+      "name": "Mas Vnr Type",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "BrkCmn",
+        "BrkFace",
+        "CBlock",
+        "Stone",
+        "__UNKNOWN__"
+      ],
+      "default": "None",
+      "nullable": false
+    },
+    {
+      "name": "Mas Vnr Area",
+      "kind": "numeric",
+      "group": "Exterior and foundation",
+      "default": 0,
+      "min": 0.0,
+      "max": 1600.0,
+      "integer": true,
+      "nullable": true
+    },
+    {
+      "name": "Exter Qual",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "TA"
+      ],
+      "default": "TA",
+      "nullable": false
+    },
+    {
+      "name": "Exter Cond",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA"
+      ],
+      "default": "TA",
+      "nullable": false
+    },
+    {
+      "name": "Foundation",
+      "kind": "categorical",
+      "group": "Exterior and foundation",
+      "options": [
+        "BrkTil",
+        "CBlock",
+        "PConc",
+        "Slab",
+        "Stone",
+        "Wood"
+      ],
+      "default": "PConc",
+      "nullable": false
+    },
+    {
+      "name": "Bsmt Qual",
+      "kind": "categorical",
+      "group": "Basement",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA",
+        "NoBasement"
+      ],
+      "default": "TA",
+      "nullable": false
+    },
+    {
+      "name": "Bsmt Cond",
+      "kind": "categorical",
+      "group": "Basement",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA",
+        "NoBasement"
+      ],
+      "default": "TA",
+      "nullable": false
+    },
+    {
+      "name": "Bsmt Exposure",
+      "kind": "categorical",
+      "group": "Basement",
+      "options": [
+        "Av",
+        "Gd",
+        "Mn",
+        "No",
+        "NoBasement"
+      ],
+      "default": "No",
+      "nullable": false
+    },
+    {
+      "name": "BsmtFin Type 1",
+      "kind": "categorical",
+      "group": "Basement",
+      "options": [
+        "ALQ",
+        "BLQ",
+        "GLQ",
+        "LwQ",
+        "Rec",
+        "Unf",
+        "NoBasement"
+      ],
+      "default": "GLQ",
+      "nullable": false
+    },
+    {
+      "name": "BsmtFin Type 2",
+      "kind": "categorical",
+      "group": "Basement",
+      "options": [
+        "ALQ",
+        "BLQ",
+        "GLQ",
+        "LwQ",
+        "Rec",
+        "Unf",
+        "NoBasement"
+      ],
+      "default": "Unf",
+      "nullable": false
+    },
+    {
+      "name": "Total Bsmt SF",
+      "kind": "numeric",
+      "group": "Basement",
+      "default": 990,
+      "min": 0.0,
+      "max": 6110.0,
+      "integer": true,
+      "nullable": true
+    },
+    {
+      "name": "Heating",
+      "kind": "categorical",
+      "group": "Rooms and systems",
+      "options": [
+        "Floor",
+        "GasA",
+        "GasW",
+        "Grav",
+        "OthW",
+        "Wall"
+      ],
+      "default": "GasA",
+      "nullable": false
+    },
+    {
+      "name": "Heating QC",
+      "kind": "categorical",
+      "group": "Rooms and systems",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA"
+      ],
+      "default": "Ex",
+      "nullable": false
+    },
+    {
+      "name": "Central Air",
+      "kind": "categorical",
+      "group": "Rooms and systems",
+      "options": [
+        "N",
+        "Y"
+      ],
+      "default": "Y",
+      "nullable": false
+    },
+    {
+      "name": "Electrical",
+      "kind": "categorical",
+      "group": "Rooms and systems",
+      "options": [
+        "FuseA",
+        "FuseF",
+        "FuseP",
+        "Mix",
+        "SBrkr",
+        "__MISSING__"
+      ],
+      "default": "SBrkr",
+      "nullable": true
+    },
+    {
+      "name": "Gr Liv Area",
+      "kind": "numeric",
+      "group": "Rooms and systems",
+      "default": 1442,
+      "min": 334.0,
+      "max": 5642.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Bsmt Full Bath",
+      "kind": "numeric",
+      "group": "Basement",
+      "default": 0,
+      "min": 0.0,
+      "max": 3.0,
+      "integer": true,
+      "nullable": true
+    },
+    {
+      "name": "Bsmt Half Bath",
+      "kind": "numeric",
+      "group": "Basement",
+      "default": 0,
+      "min": 0.0,
+      "max": 2.0,
+      "integer": true,
+      "nullable": true
+    },
+    {
+      "name": "Full Bath",
+      "kind": "numeric",
+      "group": "Rooms and systems",
+      "default": 2,
+      "min": 0.0,
+      "max": 4.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Half Bath",
+      "kind": "numeric",
+      "group": "Rooms and systems",
+      "default": 0,
+      "min": 0.0,
+      "max": 2.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Bedroom AbvGr",
+      "kind": "numeric",
+      "group": "Rooms and systems",
+      "default": 3,
+      "min": 0.0,
+      "max": 8.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Kitchen AbvGr",
+      "kind": "numeric",
+      "group": "Rooms and systems",
+      "default": 1,
+      "min": 0.0,
+      "max": 3.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Kitchen Qual",
+      "kind": "categorical",
+      "group": "Rooms and systems",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA"
+      ],
+      "default": "TA",
+      "nullable": false
+    },
+    {
+      "name": "TotRms AbvGrd",
+      "kind": "numeric",
+      "group": "Rooms and systems",
+      "default": 6,
+      "min": 2.0,
+      "max": 15.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Functional",
+      "kind": "categorical",
+      "group": "Rooms and systems",
+      "options": [
+        "Sal",
+        "Sev",
+        "Maj2",
+        "Maj1",
+        "Mod",
+        "Min2",
+        "Min1",
+        "Typ",
+        "__UNKNOWN__"
+      ],
+      "default": "Typ",
+      "nullable": false
+    },
+    {
+      "name": "Fireplaces",
+      "kind": "numeric",
+      "group": "Rooms and systems",
+      "default": 1,
+      "min": 0.0,
+      "max": 4.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Fireplace Qu",
+      "kind": "categorical",
+      "group": "Rooms and systems",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA",
+        "NoFireplace"
+      ],
+      "default": "NoFireplace",
+      "nullable": false
+    },
+    {
+      "name": "Garage Type",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "2Types",
+        "Attchd",
+        "Basment",
+        "BuiltIn",
+        "CarPort",
+        "Detchd",
+        "NoGarage"
+      ],
+      "default": "Attchd",
+      "nullable": false
+    },
+    {
+      "name": "Garage Yr Blt",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 1979,
+      "min": 1895.0,
+      "max": 2207.0,
+      "integer": true,
+      "nullable": true
+    },
+    {
+      "name": "Garage Finish",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "Fin",
+        "RFn",
+        "Unf",
+        "NoGarage"
+      ],
+      "default": "Unf",
+      "nullable": false
+    },
+    {
+      "name": "Garage Cars",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 2,
+      "min": 0.0,
+      "max": 5.0,
+      "integer": true,
+      "nullable": true
+    },
+    {
+      "name": "Garage Qual",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA",
+        "NoGarage"
+      ],
+      "default": "TA",
+      "nullable": false
+    },
+    {
+      "name": "Garage Cond",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "Po",
+        "TA",
+        "NoGarage"
+      ],
+      "default": "TA",
+      "nullable": false
+    },
+    {
+      "name": "Paved Drive",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "N",
+        "P",
+        "Y",
+        "__UNKNOWN__"
+      ],
+      "default": "Y",
+      "nullable": false
+    },
+    {
+      "name": "Wood Deck SF",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 0,
+      "min": 0.0,
+      "max": 1424.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Open Porch SF",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 27,
+      "min": 0.0,
+      "max": 742.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Enclosed Porch",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 0,
+      "min": 0.0,
+      "max": 1012.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "3Ssn Porch",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 0,
+      "min": 0.0,
+      "max": 508.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Screen Porch",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 0,
+      "min": 0.0,
+      "max": 576.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Pool Area",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 0,
+      "min": 0.0,
+      "max": 800.0,
+      "integer": true,
+      "nullable": false
+    },
+    {
+      "name": "Pool QC",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "Ex",
+        "Fa",
+        "Gd",
+        "TA",
+        "NoPool"
+      ],
+      "default": "NoPool",
+      "nullable": false
+    },
+    {
+      "name": "Fence",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "GdPrv",
+        "GdWo",
+        "MnPrv",
+        "MnWw",
+        "NoFence"
+      ],
+      "default": "NoFence",
+      "nullable": false
+    },
+    {
+      "name": "Misc Feature",
+      "kind": "categorical",
+      "group": "Garage and outdoor features",
+      "options": [
+        "Elev",
+        "Gar2",
+        "Othr",
+        "Shed",
+        "TenC",
+        "NoMiscFeature"
+      ],
+      "default": "NoMiscFeature",
+      "nullable": false
+    },
+    {
+      "name": "Misc Val",
+      "kind": "numeric",
+      "group": "Garage and outdoor features",
+      "default": 0,
+      "min": 0.0,
+      "max": 17000.0,
+      "integer": true,
+      "nullable": false
+    }
+  ]
+}
