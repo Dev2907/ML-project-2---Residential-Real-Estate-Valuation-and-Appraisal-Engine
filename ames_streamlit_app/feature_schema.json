@@ -2,7 +2,7 @@
   "target": "SalePrice",
   "target_label": "Estimated sale price",
   "currency": "USD",
-  "source_period": "2006\u20132010",
+  "source_period": "2006–2010",
   "model": "CatBoost regression (selected by training-fold CV; lowest validation MAE)",
   "validation": {
     "mae": 12680.63,
@@ -34,7 +34,9 @@
         90
       ],
       "default": 20,
-      "nullable": false
+      "nullable": false,
+      "label": "Dwelling class",
+      "help": "Dwelling class. 20, 30, 40, 45, 50, 60, 70, 75, 80, 85, 90, 120, 150, 160, 180, 190 (coded building classes)."
     },
     {
       "name": "MS Zoning",
@@ -50,7 +52,9 @@
         "RM"
       ],
       "default": "RL",
-      "nullable": false
+      "nullable": false,
+      "label": "General zoning classification",
+      "help": "General zoning classification. A, C, FV, I, RH, RL, RP, RM."
     },
     {
       "name": "Lot Frontage",
@@ -60,7 +64,9 @@
       "min": 21.0,
       "max": 313.0,
       "integer": true,
-      "nullable": true
+      "nullable": true,
+      "label": "Street frontage length",
+      "help": "Street frontage length. Numeric; linear feet."
     },
     {
       "name": "Lot Area",
@@ -70,7 +76,9 @@
       "min": 1300.0,
       "max": 215245.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Lot size",
+      "help": "Lot size. Numeric; square feet."
     },
     {
       "name": "Street",
@@ -81,7 +89,9 @@
         "Pave"
       ],
       "default": "Pave",
-      "nullable": false
+      "nullable": false,
+      "label": "Type of road access",
+      "help": "Type of road access. Grvl = gravel; Pave = paved."
     },
     {
       "name": "Alley",
@@ -93,7 +103,9 @@
         "NoAlley"
       ],
       "default": "NoAlley",
-      "nullable": false
+      "nullable": false,
+      "label": "Type of alley access",
+      "help": "Type of alley access. Grvl = gravel; Pave = paved; NA = no alley."
     },
     {
       "name": "Lot Shape",
@@ -107,7 +119,9 @@
         "__UNKNOWN__"
       ],
       "default": "Reg",
-      "nullable": false
+      "nullable": false,
+      "label": "General lot shape",
+      "help": "General lot shape. Reg = regular; IR1 = slightly irregular; IR2 = moderately irregular; IR3 = irregular."
     },
     {
       "name": "Land Contour",
@@ -120,7 +134,9 @@
         "Lvl"
       ],
       "default": "Lvl",
-      "nullable": false
+      "nullable": false,
+      "label": "Flatness / contour of property",
+      "help": "Flatness / contour of property. Lvl = level; Bnk = banked; HLS = hillside; Low = depression."
     },
     {
       "name": "Utilities",
@@ -132,7 +148,9 @@
         "NoSewr"
       ],
       "default": "AllPub",
-      "nullable": false
+      "nullable": false,
+      "label": "Utilities available",
+      "help": "Utilities available. AllPub = all public; NoSewr = no sewer; NoSeWa = no sewer or water; ELO = electricity only."
     },
     {
       "name": "Lot Config",
@@ -146,7 +164,9 @@
         "Inside"
       ],
       "default": "Inside",
-      "nullable": false
+      "nullable": false,
+      "label": "Lot configuration",
+      "help": "Lot configuration. Inside; Corner; CulDSac; FR2 = frontage on 2 sides; FR3 = frontage on 3 sides."
     },
     {
       "name": "Land Slope",
@@ -159,7 +179,9 @@
         "__UNKNOWN__"
       ],
       "default": "Gtl",
-      "nullable": false
+      "nullable": false,
+      "label": "Slope of property",
+      "help": "Slope of property. Gtl = gentle; Mod = moderate; Sev = severe."
     },
     {
       "name": "Neighborhood",
@@ -196,7 +218,9 @@
         "Veenker"
       ],
       "default": "NAmes",
-      "nullable": false
+      "nullable": false,
+      "label": "Ames neighborhood",
+      "help": "Ames neighborhood. Blmngtn, Blueste, BrDale, BrkSide, ClearCr, CollgCr, Crawfor, Edwards, Gilbert, IDOTRR, MeadowV, Mitchel, Names, NoRidge, NPkVill, NridgHt, NWAmes, OldTown, SWISU, Sawyer, SawyerW, Somerst, StoneBr, Timber, Veenker."
     },
     {
       "name": "Condition 1",
@@ -214,7 +238,9 @@
         "RRNn"
       ],
       "default": "Norm",
-      "nullable": false
+      "nullable": false,
+      "label": "Proximity to road/rail/positive feature",
+      "help": "Proximity to road/rail/positive feature. Artery, Feedr, Norm, RRNn, RRAn, PosN, PosA, RRNe, RRAe."
     },
     {
       "name": "Condition 2",
@@ -231,7 +257,9 @@
         "RRNn"
       ],
       "default": "Norm",
-      "nullable": false
+      "nullable": false,
+      "label": "Second proximity condition, if present",
+      "help": "Second proximity condition, if present. Artery, Feedr, Norm, RRNn, RRAn, PosN, PosA, RRNe, RRAe."
     },
     {
       "name": "Bldg Type",
@@ -245,7 +273,9 @@
         "TwnhsE"
       ],
       "default": "1Fam",
-      "nullable": false
+      "nullable": false,
+      "label": "Type of dwelling",
+      "help": "Type of dwelling. 1Fam = detached single-family; 2FmCon = two-family conversion; Duplex; TwnhsE = townhouse end unit; TwnhsI = townhouse inside unit."
     },
     {
       "name": "House Style",
@@ -262,7 +292,9 @@
         "SLvl"
       ],
       "default": "1Story",
-      "nullable": false
+      "nullable": false,
+      "label": "Style / number of stories",
+      "help": "Style / number of stories. 1Story; 1.5Fin; 1.5Unf; 2Story; 2.5Fin; 2.5Unf; SFoyer; SLvl."
     },
     {
       "name": "Overall Qual",
@@ -272,7 +304,9 @@
       "min": 1.0,
       "max": 10.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Overall material and finish quality",
+      "help": "Overall material and finish quality. Ordinal rating 1 (very poor) to 10 (very excellent)."
     },
     {
       "name": "Overall Cond",
@@ -282,7 +316,9 @@
       "min": 1.0,
       "max": 9.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Overall condition rating",
+      "help": "Overall condition rating. Ordinal rating 1 (very poor) to 10 (very excellent)."
     },
     {
       "name": "Year Built",
@@ -292,7 +328,9 @@
       "min": 1872.0,
       "max": 2010.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Original construction year",
+      "help": "Original construction year. Integer calendar year."
     },
     {
       "name": "Year Remod/Add",
@@ -302,7 +340,9 @@
       "min": 1950.0,
       "max": 2010.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Year remodeled or added",
+      "help": "Year remodeled or added. Integer calendar year; equals build year if no remodel/addition."
     },
     {
       "name": "Roof Style",
@@ -317,7 +357,9 @@
         "Shed"
       ],
       "default": "Gable",
-      "nullable": false
+      "nullable": false,
+      "label": "Roof design",
+      "help": "Roof design. Flat; Gable; Gambrel; Hip; Mansard; Shed."
     },
     {
       "name": "Roof Matl",
@@ -334,7 +376,9 @@
         "WdShngl"
       ],
       "default": "CompShg",
-      "nullable": false
+      "nullable": false,
+      "label": "Roof material",
+      "help": "Roof material. ClyTile; CompShg; Membran; Metal; Roll; Tar&Grv; WdShake; WdShngl."
     },
     {
       "name": "Exterior 1st",
@@ -359,7 +403,9 @@
         "WdShing"
       ],
       "default": "VinylSd",
-      "nullable": false
+      "nullable": false,
+      "label": "Primary exterior covering",
+      "help": "Primary exterior covering. AsbShng, AsphShn, BrkComm, BrkFace, CBlock, CemntBd, HdBoard, ImStucc, MetalSd, Other, Plywood, PreCast, Stone, Stucco, VinylSd, Wd Sdng, WdShing."
     },
     {
       "name": "Exterior 2nd",
@@ -385,7 +431,9 @@
         "Wd Shng"
       ],
       "default": "VinylSd",
-      "nullable": false
+      "nullable": false,
+      "label": "Secondary exterior covering, if present",
+      "help": "Secondary exterior covering, if present. Same code family as Exterior 1st: AsbShng, AsphShn, BrkComm, BrkFace, CBlock, CemntBd, HdBoard, ImStucc, MetalSd, Other, Plywood, PreCast, Stone, Stucco, VinylSd, Wd Sdng, WdShing."
     },
     {
       "name": "Mas Vnr Type",
@@ -399,7 +447,9 @@
         "__UNKNOWN__"
       ],
       "default": "None",
-      "nullable": false
+      "nullable": false,
+      "label": "Masonry veneer type",
+      "help": "Masonry veneer type. BrkCmn; BrkFace; CBlock; None; Stone."
     },
     {
       "name": "Mas Vnr Area",
@@ -409,7 +459,9 @@
       "min": 0.0,
       "max": 1600.0,
       "integer": true,
-      "nullable": true
+      "nullable": true,
+      "label": "Masonry veneer area",
+      "help": "Masonry veneer area. Numeric; square feet."
     },
     {
       "name": "Exter Qual",
@@ -422,7 +474,9 @@
         "TA"
       ],
       "default": "TA",
-      "nullable": false
+      "nullable": false,
+      "label": "Exterior material quality",
+      "help": "Exterior material quality. Ex = excellent; Gd = good; TA = typical/average; Fa = fair; Po = poor."
     },
     {
       "name": "Exter Cond",
@@ -436,7 +490,9 @@
         "TA"
       ],
       "default": "TA",
-      "nullable": false
+      "nullable": false,
+      "label": "Exterior material condition",
+      "help": "Exterior material condition. Ex = excellent; Gd = good; TA = typical/average; Fa = fair; Po = poor."
     },
     {
       "name": "Foundation",
@@ -451,7 +507,9 @@
         "Wood"
       ],
       "default": "PConc",
-      "nullable": false
+      "nullable": false,
+      "label": "Foundation type",
+      "help": "Foundation type. BrkTil; CBlock; PConc; Slab; Stone; Wood."
     },
     {
       "name": "Bsmt Qual",
@@ -466,7 +524,9 @@
         "NoBasement"
       ],
       "default": "TA",
-      "nullable": false
+      "nullable": false,
+      "label": "Basement height/quality",
+      "help": "Basement height/quality. Ex; Gd; TA; Fa; Po; NA = no basement."
     },
     {
       "name": "Bsmt Cond",
@@ -481,7 +541,9 @@
         "NoBasement"
       ],
       "default": "TA",
-      "nullable": false
+      "nullable": false,
+      "label": "Basement condition",
+      "help": "Basement condition. Ex; Gd; TA; Fa; Po; NA = no basement."
     },
     {
       "name": "Bsmt Exposure",
@@ -495,7 +557,9 @@
         "NoBasement"
       ],
       "default": "No",
-      "nullable": false
+      "nullable": false,
+      "label": "Walkout/garden-level exposure",
+      "help": "Walkout/garden-level exposure. Gd = good; Av = average; Mn = minimum; No = no exposure; NA = no basement."
     },
     {
       "name": "BsmtFin Type 1",
@@ -511,7 +575,9 @@
         "NoBasement"
       ],
       "default": "GLQ",
-      "nullable": false
+      "nullable": false,
+      "label": "Rating of primary finished basement area",
+      "help": "Rating of primary finished basement area. GLQ; ALQ; BLQ; Rec; LwQ; Unf; NA = no basement."
     },
     {
       "name": "BsmtFin Type 2",
@@ -527,7 +593,9 @@
         "NoBasement"
       ],
       "default": "Unf",
-      "nullable": false
+      "nullable": false,
+      "label": "Rating of second finished basement area",
+      "help": "Rating of second finished basement area. GLQ; ALQ; BLQ; Rec; LwQ; Unf; NA = no basement / no second area."
     },
     {
       "name": "Total Bsmt SF",
@@ -537,7 +605,9 @@
       "min": 0.0,
       "max": 6110.0,
       "integer": true,
-      "nullable": true
+      "nullable": true,
+      "label": "Total basement area",
+      "help": "Total basement area. Numeric; square feet."
     },
     {
       "name": "Heating",
@@ -552,7 +622,9 @@
         "Wall"
       ],
       "default": "GasA",
-      "nullable": false
+      "nullable": false,
+      "label": "Heating type",
+      "help": "Heating type. Floor; GasA = gas forced-air; GasW = gas hot-water/steam; Grav = gravity furnace; OthW = other hot-water/steam; Wall."
     },
     {
       "name": "Heating QC",
@@ -566,7 +638,9 @@
         "TA"
       ],
       "default": "Ex",
-      "nullable": false
+      "nullable": false,
+      "label": "Heating quality and condition",
+      "help": "Heating quality and condition. Ex = excellent; Gd = good; TA = typical/average; Fa = fair; Po = poor."
     },
     {
       "name": "Central Air",
@@ -577,7 +651,9 @@
         "Y"
       ],
       "default": "Y",
-      "nullable": false
+      "nullable": false,
+      "label": "Central air conditioning",
+      "help": "Central air conditioning. N = no; Y = yes."
     },
     {
       "name": "Electrical",
@@ -592,7 +668,9 @@
         "__MISSING__"
       ],
       "default": "SBrkr",
-      "nullable": true
+      "nullable": true,
+      "label": "Electrical system",
+      "help": "Electrical system. SBrkr = standard breakers/Romex; FuseA = average fuse box; FuseF = fair fuse box; FuseP = poor fuse box; Mix = mixed."
     },
     {
       "name": "Gr Liv Area",
@@ -602,7 +680,9 @@
       "min": 334.0,
       "max": 5642.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Above-ground living area",
+      "help": "Above-ground living area. Numeric; square feet."
     },
     {
       "name": "Bsmt Full Bath",
@@ -612,7 +692,9 @@
       "min": 0.0,
       "max": 3.0,
       "integer": true,
-      "nullable": true
+      "nullable": true,
+      "label": "Full bathrooms in basement",
+      "help": "Full bathrooms in basement. Count; numeric, typically 0 or more."
     },
     {
       "name": "Bsmt Half Bath",
@@ -622,7 +704,9 @@
       "min": 0.0,
       "max": 2.0,
       "integer": true,
-      "nullable": true
+      "nullable": true,
+      "label": "Half bathrooms in basement",
+      "help": "Half bathrooms in basement. Count; numeric, typically 0 or more."
     },
     {
       "name": "Full Bath",
@@ -632,7 +716,9 @@
       "min": 0.0,
       "max": 4.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Full bathrooms above grade",
+      "help": "Full bathrooms above grade. Count; numeric, typically 0 or more."
     },
     {
       "name": "Half Bath",
@@ -642,7 +728,9 @@
       "min": 0.0,
       "max": 2.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Half bathrooms above grade",
+      "help": "Half bathrooms above grade. Count; numeric, typically 0 or more."
     },
     {
       "name": "Bedroom AbvGr",
@@ -652,7 +740,9 @@
       "min": 0.0,
       "max": 8.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Bedrooms above basement level",
+      "help": "Bedrooms above basement level. Count; integer."
     },
     {
       "name": "Kitchen AbvGr",
@@ -662,7 +752,9 @@
       "min": 0.0,
       "max": 3.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Kitchens above basement level",
+      "help": "Kitchens above basement level. Count; integer."
     },
     {
       "name": "Kitchen Qual",
@@ -676,7 +768,9 @@
         "TA"
       ],
       "default": "TA",
-      "nullable": false
+      "nullable": false,
+      "label": "Kitchen quality",
+      "help": "Kitchen quality. Ex = excellent; Gd = good; TA = typical/average; Fa = fair; Po = poor."
     },
     {
       "name": "TotRms AbvGrd",
@@ -686,7 +780,9 @@
       "min": 2.0,
       "max": 15.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Total above-grade rooms, excluding bathrooms",
+      "help": "Total above-grade rooms, excluding bathrooms. Count; integer."
     },
     {
       "name": "Functional",
@@ -704,7 +800,9 @@
         "__UNKNOWN__"
       ],
       "default": "Typ",
-      "nullable": false
+      "nullable": false,
+      "label": "Home functionality",
+      "help": "Home functionality. Typ; Min1; Min2; Mod; Maj1; Maj2; Sev; Sal (typical through salvage-only)."
     },
     {
       "name": "Fireplaces",
@@ -714,7 +812,9 @@
       "min": 0.0,
       "max": 4.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Number of fireplaces",
+      "help": "Number of fireplaces. Count; integer."
     },
     {
       "name": "Fireplace Qu",
@@ -729,7 +829,9 @@
         "NoFireplace"
       ],
       "default": "NoFireplace",
-      "nullable": false
+      "nullable": false,
+      "label": "Fireplace quality",
+      "help": "Fireplace quality. Ex; Gd; TA; Fa; Po; NA = no fireplace."
     },
     {
       "name": "Garage Type",
@@ -745,7 +847,9 @@
         "NoGarage"
       ],
       "default": "Attchd",
-      "nullable": false
+      "nullable": false,
+      "label": "Garage location/type",
+      "help": "Garage location/type. 2Types; Attchd; Basment; BuiltIn; CarPort; Detchd; NA = no garage."
     },
     {
       "name": "Garage Yr Blt",
@@ -755,7 +859,9 @@
       "min": 1895.0,
       "max": 2207.0,
       "integer": true,
-      "nullable": true
+      "nullable": true,
+      "label": "Garage construction year",
+      "help": "Garage construction year. Integer calendar year; may be missing when there is no garage."
     },
     {
       "name": "Garage Finish",
@@ -768,7 +874,9 @@
         "NoGarage"
       ],
       "default": "Unf",
-      "nullable": false
+      "nullable": false,
+      "label": "Interior finish of garage",
+      "help": "Interior finish of garage. Fin = finished; RFn = rough finished; Unf = unfinished; NA = no garage."
     },
     {
       "name": "Garage Cars",
@@ -778,7 +886,9 @@
       "min": 0.0,
       "max": 5.0,
       "integer": true,
-      "nullable": true
+      "nullable": true,
+      "label": "Garage capacity",
+      "help": "Garage capacity. Numeric; number of cars."
     },
     {
       "name": "Garage Qual",
@@ -793,7 +903,9 @@
         "NoGarage"
       ],
       "default": "TA",
-      "nullable": false
+      "nullable": false,
+      "label": "Garage quality",
+      "help": "Garage quality. Ex; Gd; TA; Fa; Po; NA = no garage."
     },
     {
       "name": "Garage Cond",
@@ -808,7 +920,9 @@
         "NoGarage"
       ],
       "default": "TA",
-      "nullable": false
+      "nullable": false,
+      "label": "Garage condition",
+      "help": "Garage condition. Ex; Gd; TA; Fa; Po; NA = no garage."
     },
     {
       "name": "Paved Drive",
@@ -821,7 +935,9 @@
         "__UNKNOWN__"
       ],
       "default": "Y",
-      "nullable": false
+      "nullable": false,
+      "label": "Driveway paving",
+      "help": "Driveway paving. Y = paved; P = partial pavement; N = dirt/gravel."
     },
     {
       "name": "Wood Deck SF",
@@ -831,7 +947,9 @@
       "min": 0.0,
       "max": 1424.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Wood deck area",
+      "help": "Wood deck area. Numeric; square feet."
     },
     {
       "name": "Open Porch SF",
@@ -841,7 +959,9 @@
       "min": 0.0,
       "max": 742.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Open porch area",
+      "help": "Open porch area. Numeric; square feet."
     },
     {
       "name": "Enclosed Porch",
@@ -851,7 +971,9 @@
       "min": 0.0,
       "max": 1012.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Enclosed porch area",
+      "help": "Enclosed porch area. Numeric; square feet."
     },
     {
       "name": "3Ssn Porch",
@@ -861,7 +983,9 @@
       "min": 0.0,
       "max": 508.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Three-season porch area",
+      "help": "Three-season porch area. Numeric; square feet."
     },
     {
       "name": "Screen Porch",
@@ -871,7 +995,9 @@
       "min": 0.0,
       "max": 576.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Screen porch area",
+      "help": "Screen porch area. Numeric; square feet."
     },
     {
       "name": "Pool Area",
@@ -881,7 +1007,9 @@
       "min": 0.0,
       "max": 800.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Pool area",
+      "help": "Pool area. Numeric; square feet; zero generally indicates no pool."
     },
     {
       "name": "Pool QC",
@@ -895,7 +1023,9 @@
         "NoPool"
       ],
       "default": "NoPool",
-      "nullable": false
+      "nullable": false,
+      "label": "Pool quality",
+      "help": "Pool quality. Ex; Gd; TA; Fa; NA = no pool."
     },
     {
       "name": "Fence",
@@ -909,7 +1039,9 @@
         "NoFence"
       ],
       "default": "NoFence",
-      "nullable": false
+      "nullable": false,
+      "label": "Fence quality/type",
+      "help": "Fence quality/type. GdPrv = good privacy; MnPrv = minimum privacy; GdWo = good wood; MnWw = minimum wood/wire; NA = no fence."
     },
     {
       "name": "Misc Feature",
@@ -924,7 +1056,9 @@
         "NoMiscFeature"
       ],
       "default": "NoMiscFeature",
-      "nullable": false
+      "nullable": false,
+      "label": "Other feature not otherwise captured",
+      "help": "Other feature not otherwise captured. Elev; Gar2; Othr; Shed; TenC; NA = none."
     },
     {
       "name": "Misc Val",
@@ -934,7 +1068,9 @@
       "min": 0.0,
       "max": 17000.0,
       "integer": true,
-      "nullable": false
+      "nullable": false,
+      "label": "Value of miscellaneous feature",
+      "help": "Value of miscellaneous feature. Numeric; dollars."
     }
   ]
 }

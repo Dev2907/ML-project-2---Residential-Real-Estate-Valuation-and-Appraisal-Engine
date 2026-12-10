@@ -45,59 +45,68 @@ def widget_key(feature_name: str, suffix: str = "value") -> str:
     return f"{clean}_{suffix}"
 
 
-def make_input_form(features: list[dict]) -> tuple[bool, dict]:
+def make_input_widgets(features: list[dict]) -> tuple[bool, dict]:
     groups: dict[str, list[dict]] = {}
     for feature in features:
         groups.setdefault(feature["group"], []).append(feature)
 
     values: dict[str, object] = {}
-    with st.form("ames_prediction_form"):
-        for group_index, (group_name, group_features) in enumerate(groups.items()):
-            with st.expander(group_name, expanded=(group_index == 0)):
-                left, right = st.columns(2)
-                for index, feature in enumerate(group_features):
-                    column = left if index % 2 == 0 else right
-                    with column:
-                        name = feature["name"]
-                        if feature["kind"] == "categorical":
-                            choices = feature["options"]
-                            default = feature["default"]
-                            default_index = choices.index(default) if default in choices else 0
-                            selected = st.selectbox(
-                                name,
-                                options=choices,
-                                index=default_index,
-                                format_func=option_label,
-                                key=widget_key(name),
+    for group_index, (group_name, group_features) in enumerate(groups.items()):
+        with st.expander(group_name, expanded=(group_index == 0)):
+            left, right = st.columns(2)
+            for index, feature in enumerate(group_features):
+                column = left if index % 2 == 0 else right
+                with column:
+                    name = feature["name"]
+                    label = feature.get("label", name)
+                    help_text = feature.get("help", name)
+                    if feature["kind"] == "categorical":
+                        choices = feature["options"]
+                        default = feature["default"]
+                        default_index = choices.index(default) if default in choices else 0
+                        selected = st.selectbox(
+                            label,
+                            options=choices,
+                            index=default_index,
+                            format_func=option_label,
+                            help=help_text,
+                            key=widget_key(name),
+                        )
+                        # Let the fitted imputer apply the same missing-category
+                        # treatment used during training.
+                        values[name] = np.nan if selected == "__MISSING__" else selected
+                    else:
+                        if feature.get("nullable", False):
+                            is_missing = st.checkbox(
+                                "Value unknown",
+                                value=False,
+                                help="Leave this measurement missing so the model's fitted imputer can handle it.",
+                                key=widget_key(name, "missing"),
                             )
-                            # Let the fitted imputer apply the same missing-category
-                            # treatment used during training.
-                            values[name] = np.nan if selected == "__MISSING__" else selected
                         else:
-                            if feature.get("nullable", False):
-                                is_missing = st.checkbox(
-                                    "Value unknown",
-                                    value=False,
-                                    key=widget_key(name, "missing"),
-                                )
-                            else:
-                                is_missing = False
-                            is_integer = feature["integer"]
-                            minimum = int(feature["min"]) if is_integer else float(feature["min"])
-                            maximum = int(feature["max"]) if is_integer else float(feature["max"])
-                            default = int(feature["default"]) if is_integer else float(feature["default"])
-                            number = st.number_input(
-                                name,
-                                min_value=minimum,
-                                max_value=maximum,
-                                value=default,
-                                step=1 if is_integer else 0.1,
-                                disabled=is_missing,
-                                key=widget_key(name),
-                            )
-                            values[name] = np.nan if is_missing else number
+                            is_missing = False
+                        is_integer = feature["integer"]
+                        minimum = int(feature["min"]) if is_integer else float(feature["min"])
+                        maximum = int(feature["max"]) if is_integer else float(feature["max"])
+                        default = int(feature["default"]) if is_integer else float(feature["default"])
+                        number = st.number_input(
+                            label,
+                            min_value=minimum,
+                            max_value=maximum,
+                            value=default,
+                            step=1 if is_integer else 0.1,
+                            help=help_text,
+                            disabled=is_missing,
+                            key=widget_key(name),
+                        )
+                        values[name] = np.nan if is_missing else number
 
-        submitted = st.form_submit_button("Estimate sale price", type="primary", use_container_width=True)
+    # Outside a form, inputs rerun immediately. This lets the missing toggle
+    # enable/disable its paired number input as soon as it changes.
+    submitted = st.button(
+        "Estimate sale price", type="primary", use_container_width=True,
+        key="estimate_sale_price",
+    )
     return submitted, values
 
 
@@ -136,7 +145,7 @@ def main() -> None:
         "Optional missing measurements can be marked unknown. For absent features such as "
         "a basement or garage, choose the matching ‘No …’ category."
     )
-    submitted, values = make_input_form(schema["features"])
+    submitted, values = make_input_widgets(schema["features"])
 
     if submitted:
         row = pd.DataFrame(
@@ -150,6 +159,8 @@ def main() -> None:
         with st.expander("Review the submitted inputs"):
             review = row.iloc[0].rename("Value").reset_index()
             review.columns = ["Feature", "Value"]
+            labels = {item["name"]: item.get("label", item["name"]) for item in schema["features"]}
+            review["Feature"] = review["Feature"].map(labels).fillna(review["Feature"])
             st.dataframe(review, hide_index=True, use_container_width=True)
 
 

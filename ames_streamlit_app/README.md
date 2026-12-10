@@ -22,8 +22,10 @@ The app uses `ames_best_model_pipeline.joblib`, the CatBoost pipeline selected b
 ## Input handling
 
 - The form is generated from `feature_schema.json` and follows the saved model's 68-feature input schema.
+- Field labels use plain-language names, and the small help icon beside each input shows the definition, units, and category/rating guide on hover.
 - Categorical choices come from the Ames data, with explicit options for structural absences such as no alley, basement, or garage.
 - Numeric defaults and ranges are based on the source dataset. Optional missing measurements are passed as missing so the fitted pipeline can impute them.
+- The “Value unknown” checkboxes update immediately and disable their paired numeric input.
 - The form excludes record identifiers, sale dates, sale type, sale condition, and sale price.
 
 ## Scope
